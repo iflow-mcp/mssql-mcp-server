@@ -1,9 +1,12 @@
 {
-  "name": "mssql-mcp-server",
+  "name": "@iflow-mcp/mssql-mcp-server",
   "version": "1.0.0",
   "description": "MS SQL Server MCP Protocol Implementation",
   "main": "server.mjs",
   "type": "module",
+  "bin": {
+    "mssql-mcp-server": "server.mjs"
+  },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node server.mjs",

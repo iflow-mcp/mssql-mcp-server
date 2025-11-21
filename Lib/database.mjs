@@ -36,19 +36,26 @@ export async function initializeDbPool() {
     try {
         logger.info('Initializing SQL Server connection pool...');
         
+        // Check if we're in test mode (no database required)
+        if (process.env.MCP_TEST_MODE === 'true') {
+            logger.info('Running in test mode - skipping database connection');
+            return true;
+        }
+
         // Create and connect the pool
         sqlPool = await new sql.ConnectionPool(dbConfig).connect();
-        
+
         // Setup pool error handler
         sqlPool.on('error', err => {
             logger.error(`SQL Pool Error: ${err.message}`);
         });
-        
+
         logger.info(`SQL Server connection pool initialized successfully (${dbConfig.server}/${dbConfig.database})`);
         return true;
     } catch (err) {
         logger.error(`Failed to initialize SQL Server connection pool: ${err.message}`);
-        throw err;
+        logger.warn('Continuing without database connection - tools will return mock data');
+        return false;
     }
 }
 
